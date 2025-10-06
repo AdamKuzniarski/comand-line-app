@@ -27,25 +27,37 @@ async function main() {
     rl.close();
     return;
   }
+
+  const splitStr = await rl.question(
+    "Should the bill be split among multiple people?"
+  );
+  const isDivided = ["yes", "y", "ja", "j"].includes(splitStr);
+
+  let splitBetweenPeople = 1;
+  if (isDivided) {
+    const peopleStr = await rl.question("How many people will split tie bill?");
+    if (!Number(splitBetweenPeople) || splitBetweenPeople < 2) {
+      console.log("Invalid number of people!");
+      rl.close();
+      return;
+    }
+  }
+
+  const tipAmount = (amount * tipPercentage) / 100;
+  const totalBill = amount + tipAmount;
+  
+  
+  console.log(`\nCheck Amount: $${formatMoney(amount)}`);
+  console.log(`Tip Percentage: ${tipPercentage.toFixed(2)}%`);
+  console.log(`Tip Amount: $${formatMoney(tipAmount)}`);
+  console.log(`Total Bill: $${formatMoney(totalBill)}`);
+  console.log(`Divide among people:${isDivided ? "yes" : "no"}`);
+  
+  if (isDivided) {
+      const eachPersonPays = totalBill / splitBetweenPeople;
+      console.log(`Split between how many people: ${splitBetweenPeople}`);
+      console.log(`Each person pays: $${eachPersonPays.toFixed(2)}`);
+    }
+    
+    console.log("--------------------------------------");
 }
-const amount: number = 50;
-const tipPercentage: number = 15;
-const tipAmount: number = 7.5;
-const totalBill: number = 57.5;
-const isDivided: boolean = true;
-const splitBetweenPeople: number = 2;
-const eachPersonPays: number = 25.75;
-
-console.log(`Check Amount: $${amount.toFixed(2)}`);
-console.log(`Tip Percentage: ${tipPercentage}%`);
-console.log(`Tip Amount: $${tipAmount.toFixed(2)}`);
-console.log(`Total Bill: $${totalBill.toFixed(2)}`);
-console.log(`Divide among people:${isDivided ? "yes" : "no"}`);
-
-if (isDivided) {
-  const eachPersonPays = totalBill / splitBetweenPeople;
-  console.log(`Split between how many people: ${splitBetweenPeople}`);
-  console.log(`Each person pays: $${eachPersonPays.toFixed(2)}`);
-}
-
-console.log("--------------------------------------");
